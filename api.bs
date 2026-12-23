@@ -3730,6 +3730,51 @@ See [Section 4](https://datatracker.ietf.org/doc/html/draft-thomson-ppm-dap-attr
 and [[#security-ad-fraud]] for further details.
 
 
+### Aggregation Usage Reporting ### {#security-agg-report}
+
+Abuse of the API is broadly protected by the worst-case protections
+offered by [[#privacy-exposure|Differential Privacy]].
+This strictly bounds what a site can learn about any given person.
+
+Even still, within these bounds,
+combining multiple aggregates
+can still reveal more information about individuals
+than would otherwise be obtained through more typical usage.
+A site might include a limited number of real people
+along with fake reports
+over multiple [=epochs=]
+to obtain narrowly targeted information.
+This requires many separate aggregations
+to ensure that information from individuals can be isolated.
+
+For this, any any similar but unanticipated patterns of abuse,
+user agents that approve the use of [=aggregation services=]
+might do so on the condition that those services provide reporting on usage.
+That is,
+an [=aggregation service=] might be asked to publish statistics
+on the number of aggregations each site requests
+and statistics about those aggregations.
+
+Published statistics might include:
+
+*   the number of reports that were aggregated,
+*   the [=privacy budget=] spent,
+*   the size of histograms,
+*   the span of time covered by reports, and
+*   any other metrics visible to the [=aggregation service=],
+    such as the number of reports that are discarded for various reasons.
+
+Making this information public could enable independent validation of claims
+made by sites about how they are using the Attribution API.
+
+Note: An [=aggregation service=] does not receive the values
+assigned to individual histogram buckets.
+That information is only available to the site
+that requests the aggregate.
+Any reporting therefore can only include information that is available
+to an aggregation service.
+
+
 ## Combining Reports from Multiple Sites ## {#security-multiple-sites}
 
 The privacy mechanisms in the Attribution API
