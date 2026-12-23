@@ -3741,6 +3741,11 @@ be released through attribution.
 [[#dp-safety]] discusses establishing additional cross-site
 privacy budgets to mitigate this possibility.
 
+The [[#s-mpc|DAP integration]] ensures that aggregated reports
+cannot contain information from multiple sites.
+This ensures that even if data is correlated across sites
+that data contains multiple amounts of added noise.
+
 
 ## Controlling Cross-Site Participation ## {#site-trust-model}
 
